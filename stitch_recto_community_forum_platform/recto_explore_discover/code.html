@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RECTO - Explore</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#e1e8fd",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#c3c0ff",
+                    "background": "#f9f9ff",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#141b2b",
+                    "surface": "#f9f9ff",
+                    "tertiary-container": "#006e4b",
+                    "on-secondary-fixed": "#25005a",
+                    "on-error": "#ffffff",
+                    "secondary": "#712ae2",
+                    "secondary-fixed": "#eaddff",
+                    "outline-variant": "#c7c4d8",
+                    "primary-container": "#4f46e5",
+                    "inverse-surface": "#293040",
+                    "surface-container": "#e9edff",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#d3daef",
+                    "on-primary-fixed": "#0f0069",
+                    "on-tertiary-fixed": "#002113",
+                    "secondary-container": "#8a4cfc",
+                    "surface-variant": "#dce2f7",
+                    "on-secondary-container": "#fffbff",
+                    "tertiary-fixed": "#6ffbbe",
+                    "on-primary-container": "#dad7ff",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "on-surface-variant": "#464555",
+                    "surface-container-low": "#f1f3ff",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "tertiary": "#005338",
+                    "on-tertiary-container": "#67f4b7",
+                    "surface-bright": "#f9f9ff",
+                    "inverse-on-surface": "#edf0ff",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "surface-tint": "#4d44e3",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "surface-container-highest": "#dce2f7",
+                    "on-surface": "#141b2b",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#3525cd",
+                    "outline": "#777587",
+                    "primary-fixed": "#e2dfff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1280px",
+                    "margin-mobile": "16px",
+                    "stack-xl": "40px",
+                    "stack-md": "16px",
+                    "stack-lg": "24px",
+                    "stack-sm": "8px",
+                    "unit": "4px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-sm": [
+                            "Geist"
+                    ],
+                    "headline-lg-mobile": [
+                            "Geist"
+                    ],
+                    "body-md": [
+                            "Geist"
+                    ],
+                    "body-lg": [
+                            "Geist"
+                    ],
+                    "display-lg": [
+                            "Geist"
+                    ],
+                    "title-lg": [
+                            "Geist"
+                    ],
+                    "label-md": [
+                            "Geist"
+                    ],
+                    "display-sm": [
+                            "Geist"
+                    ],
+                    "headline-lg": [
+                            "Geist"
+                    ],
+                    "title-md": [
+                            "Geist"
+                    ]
+            },
+            "fontSize": {
+                    "headline-sm": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "title-lg": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-md": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.02em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "display-sm": [
+                            "36px",
+                            {
+                                    "lineHeight": "44px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-lg": [
+                            "30px",
+                            {
+                                    "lineHeight": "38px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "title-md": [
+                            "18px",
+                            {
+                                    "lineHeight": "26px",
+                                    "fontWeight": "500"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Geist', sans-serif; background-color: #f9f9ff; }
+        .masonry-grid {
+            columns: 1;
+            column-gap: 24px;
+        }
+        @media (min-width: 640px) { .masonry-grid { columns: 2; } }
+        @media (min-width: 1024px) { .masonry-grid { columns: 3; } }
+        .masonry-item { break-inside: avoid; margin-bottom: 24px; }
+        
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-16 max-w-container-max mx-auto bg-surface-container-lowest border-b border-outline-variant hidden md:flex">
+<div class="flex items-center gap-stack-lg">
+<span class="font-headline-lg text-headline-lg font-black text-primary">RECTO</span>
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-surface text-on-surface rounded-full py-2 pl-10 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent border border-outline-variant placeholder-on-surface-variant" placeholder="Search RECTO..." type="text"/>
+</div>
+</div>
+<nav class="flex gap-stack-lg">
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-200 py-1" href="#">Home</a>
+<a class="text-primary font-label-md text-label-md border-b-2 border-primary pb-1 hover:text-primary transition-colors duration-200" href="#">Explore</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-200 py-1" href="#">Communities</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-200 py-1" href="#">Notifications</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-200 py-1" href="#">Messages</a>
+</nav>
+<div class="flex items-center gap-stack-md">
+<button class="bg-primary-container text-on-primary px-4 py-2 rounded-full font-label-md text-label-md hover:bg-primary transition-colors duration-200">Create Post</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A small, stylized digital avatar of a user. The avatar should feature modern, vibrant colors matching the RECTO brand identity (indigo and light purple) and have a clean, minimalist vector art style suitable for a high-velocity community platform. The lighting is soft and flat." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEKK0PhFWZrgEC-I_UKvcDXFYM5GkSMyqoGET1l18CrYGluohDSn--gmdQvABBJ-AXH67bRKHsU9_vyuOxOXXLbjrq79kk1W1gLjq4WYd5w1lnS1sWixyC4cudILWIOsOS5vZT0EQxeP8oB28UMtpLcZtstHdbVKmibjvSLTsBFkkK__4alzOfWa-cXvPOmbHs3B6jfkSPR04rqfJ5jhMa0LuVbbYzh7ITvNdQUogKJOcLpOzpee5O"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="hidden lg:flex flex-col fixed left-0 top-16 h-[calc(100vh-64px)] p-stack-lg border-r border-outline-variant bg-surface w-64 z-40">
+<div class="flex items-center gap-stack-md mb-stack-xl">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-on-primary font-bold text-lg">R</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary leading-tight">RECTO</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Community Forum</p>
+</div>
+</div>
+<div class="flex flex-col gap-stack-sm flex-grow">
+<a class="flex items-center gap-stack-md text-on-surface-variant px-4 py-3 hover:bg-surface-container-high rounded-xl transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">home</span>
+                Home
+            </a>
+<a class="flex items-center gap-stack-md bg-secondary-container text-on-secondary-container rounded-xl px-4 py-3 font-bold scale-[0.98] transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">explore</span>
+                Explore
+            </a>
+<a class="flex items-center gap-stack-md text-on-surface-variant px-4 py-3 hover:bg-surface-container-high rounded-xl transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">group</span>
+                Communities
+            </a>
+<a class="flex items-center gap-stack-md text-on-surface-variant px-4 py-3 hover:bg-surface-container-high rounded-xl transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+                Saved
+            </a>
+<a class="flex items-center gap-stack-md text-on-surface-variant px-4 py-3 hover:bg-surface-container-high rounded-xl transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">person_add</span>
+                Following
+            </a>
+</div>
+<button class="mt-auto bg-primary-container text-on-primary py-3 rounded-xl font-title-md text-title-md hover:bg-primary transition-colors duration-200 w-full">Create Post</button>
+</nav>
+<!-- Main Content Area -->
+<main class="pt-16 lg:pl-64 min-h-screen pb-20 md:pb-0">
+<div class="max-w-container-max mx-auto p-margin-mobile md:p-gutter">
+<!-- Page Header -->
+<div class="mb-stack-xl mt-stack-md">
+<h1 class="font-display-sm text-display-sm text-on-surface mb-stack-sm">Explore</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Discover trending conversations, find new communities, and dive into topics you care about.</p>
+</div>
+<!-- Topics Chips (Scrollable) -->
+<div class="mb-stack-xl overflow-x-auto hide-scrollbar -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0">
+<div class="flex gap-stack-sm w-max">
+<button class="px-4 py-2 rounded-full bg-primary-container text-on-primary font-label-md text-label-md whitespace-nowrap hover:bg-primary transition-colors">All Topics</button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-high border border-outline-variant transition-colors">Technology</button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-high border border-outline-variant transition-colors">Digital Art</button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-high border border-outline-variant transition-colors">Science</button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-high border border-outline-variant transition-colors">Gaming</button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-high border border-outline-variant transition-colors">Music Production</button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-high border border-outline-variant transition-colors">Photography</button>
+</div>
+</div>
+<!-- Trending Posts Banner -->
+<section class="mb-stack-xl">
+<h2 class="font-title-lg text-title-lg text-on-surface mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">trending_up</span> Trending Now
+                </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+<!-- Trending Card 1 -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant overflow-hidden hover:border-primary-fixed-dim transition-colors duration-200 group flex flex-col h-full">
+<div class="h-48 relative overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A striking digital illustration representing the future of artificial intelligence. The scene features abstract, glowing neural network patterns intersecting with sleek, metallic geometries. The color palette is dominated by deep indigo and bright violet, reflecting the RECTO brand. The lighting is dramatic and futuristic, creating a sense of high-velocity innovation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOxLuq6wRzjau4wUs56MH2KGefENB475V1jpPVDzZZYmY7ZBOToMtzjG7s9LOabah8NHOPp4RG9Trj24YiA9wqQ2XM13QlZJoDr1YIJie3PSU89yl5dFixbMbRBCXO0RpAXV_FxFRhWuPoDerpR5MdsAE4fKBckYeAq9Mtl7tSUrPdxa6fS1z2NXePaiiaH4z4Rq5Hy0rBIM_LzAfMcfqlARNtH5yRWFqzUrskpTeZYQ8luvgT6bPe"/>
+<div class="absolute top-4 left-4">
+<span class="bg-surface/90 backdrop-blur-sm text-on-surface px-3 py-1 rounded-full font-label-md text-label-md text-xs font-bold border border-outline-variant/50">r/technology</span>
+</div>
+</div>
+<div class="p-stack-lg flex flex-col flex-grow">
+<h3 class="font-title-md text-title-md text-on-surface mb-stack-sm leading-snug group-hover:text-primary transition-colors">The Next Evolution of Large Language Models and What it Means for Developers</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-stack-lg">A deep dive into the recent announcements regarding multimodal AI capabilities and how independent developers can leverage these new tools effectively.</p>
+<div class="mt-auto flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">thumb_up</span> 12.4k</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">chat_bubble</span> 842</span>
+</div>
+<span class="text-xs">2 hours ago</span>
+</div>
+</div>
+</div>
+<!-- Trending Card 2 -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant overflow-hidden hover:border-primary-fixed-dim transition-colors duration-200 group flex flex-col h-full">
+<div class="h-48 relative overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A vibrant, minimalist digital art workspace. The image shows a sleek graphics tablet displaying a colorful, abstract illustration, alongside modern stylus tools. The desk surface is clean white, illuminated by soft, natural-looking light that creates a bright, light-mode aesthetic. Subtle hints of purple and indigo accent the scene, aligning with the brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDN3Mwwy4Bv1saR9o3CNYRCx_fWg8MtjsRszD_OKvvzvJqxuQPzOKQb1X-375BJk9rz0-OY-57t6i3e4Z0jbcKOj8zT7Qm6UYYeHkNpc60o2_nxBc8ZumvwXPRxeS-AacVNDFwoUS7r-jVHYw01BGUmsQOIgVoUKQOW3UZ9oxXt7j_OejMBHQdzr2iorAe_mKFy5ckgOLsYOEBiv33zA4A9CaWi7Tqb8RcwacKM5VwfJSWKOAgbYQbg"/>
+<div class="absolute top-4 left-4">
+<span class="bg-surface/90 backdrop-blur-sm text-on-surface px-3 py-1 rounded-full font-label-md text-label-md text-xs font-bold border border-outline-variant/50">r/digitalart</span>
+</div>
+</div>
+<div class="p-stack-lg flex flex-col flex-grow">
+<h3 class="font-title-md text-title-md text-on-surface mb-stack-sm leading-snug group-hover:text-primary transition-colors">Weekly Challenge: Minimalist UI Concept Showcase</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-stack-lg">Check out the top submissions from this week's design challenge focusing on reducing cognitive load through typography and spacing.</p>
+<div class="mt-auto flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">thumb_up</span> 8.9k</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">chat_bubble</span> 315</span>
+</div>
+<span class="text-xs">5 hours ago</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Popular Communities -->
+<section class="mb-stack-xl">
+<div class="flex justify-between items-end mb-stack-md">
+<h2 class="font-title-lg text-title-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">groups</span> Popular Communities
+                    </h2>
+<a class="text-primary font-label-md text-label-md hover:underline" href="#">See all</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-stack-md">
+<div class="bg-surface-container-lowest p-stack-md rounded-2xl border border-outline-variant flex items-center gap-4 hover:border-secondary-fixed-dim transition-colors cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">code</span>
+</div>
+<div class="flex-grow min-w-0">
+<h4 class="font-title-md text-title-md text-on-surface truncate">r/webdev</h4>
+<p class="font-label-md text-label-md text-on-surface-variant">1.2M Members</p>
+</div>
+<button class="bg-secondary-container text-on-secondary-container px-3 py-1.5 rounded-full font-label-md text-label-md hover:bg-secondary-fixed-dim transition-colors shrink-0">Join</button>
+</div>
+<div class="bg-surface-container-lowest p-stack-md rounded-2xl border border-outline-variant flex items-center gap-4 hover:border-secondary-fixed-dim transition-colors cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">brush</span>
+</div>
+<div class="flex-grow min-w-0">
+<h4 class="font-title-md text-title-md text-on-surface truncate">r/design</h4>
+<p class="font-label-md text-label-md text-on-surface-variant">850k Members</p>
+</div>
+<button class="bg-surface-container text-on-surface px-3 py-1.5 rounded-full font-label-md text-label-md border border-outline-variant hover:bg-surface-container-high transition-colors shrink-0">Joined</button>
+</div>
+<div class="bg-surface-container-lowest p-stack-md rounded-2xl border border-outline-variant flex items-center gap-4 hover:border-secondary-fixed-dim transition-colors cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">science</span>
+</div>
+<div class="flex-grow min-w-0">
+<h4 class="font-title-md text-title-md text-on-surface truncate">r/science</h4>
+<p class="font-label-md text-label-md text-on-surface-variant">3.4M Members</p>
+</div>
+<button class="bg-secondary-container text-on-secondary-container px-3 py-1.5 rounded-full font-label-md text-label-md hover:bg-secondary-fixed-dim transition-colors shrink-0">Join</button>
+</div>
+<div class="bg-surface-container-lowest p-stack-md rounded-2xl border border-outline-variant flex items-center gap-4 hover:border-secondary-fixed-dim transition-colors cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">sports_esports</span>
+</div>
+<div class="flex-grow min-w-0">
+<h4 class="font-title-md text-title-md text-on-surface truncate">r/gaming</h4>
+<p class="font-label-md text-label-md text-on-surface-variant">5.1M Members</p>
+</div>
+<button class="bg-secondary-container text-on-secondary-container px-3 py-1.5 rounded-full font-label-md text-label-md hover:bg-secondary-fixed-dim transition-colors shrink-0">Join</button>
+</div>
+</div>
+</section>
+<!-- Discovery Grid (Masonry) -->
+<section>
+<h2 class="font-title-lg text-title-lg text-on-surface mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">travel_explore</span> Discover More
+                </h2>
+<div class="masonry-grid">
+<!-- Text Post -->
+<div class="masonry-item bg-surface-container-lowest p-stack-lg rounded-2xl border border-outline-variant hover:border-primary-fixed-dim transition-colors cursor-pointer">
+<div class="flex items-center gap-2 mb-stack-sm text-xs text-on-surface-variant font-label-md">
+<span class="font-bold text-on-surface">r/productivity</span> • <span>Posted by u/taskmaster</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-stack-sm">The 2-Minute Rule actually changed how I work. Here is my 30-day experience.</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-4 mb-stack-md">I was skeptical at first, but applying the simple rule of "if it takes less than two minutes, do it now" cleared up so much mental bandwidth. I stopped tracking tiny tasks and started just executing them. Here is a breakdown of what worked and what didn't...</p>
+<div class="flex items-center gap-4 text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">arrow_upward</span> 4.2k</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">chat_bubble</span> 342</span>
+</div>
+</div>
+<!-- Image Post -->
+<div class="masonry-item bg-surface-container-lowest rounded-2xl border border-outline-variant overflow-hidden hover:border-primary-fixed-dim transition-colors cursor-pointer">
+<img class="w-full h-auto object-cover border-b border-outline-variant" data-alt="A macro photograph of a complex mechanical watch movement. The gears, springs, and jewels are visible in incredible detail. The lighting is crisp and cool, highlighting the metallic textures and precise engineering. The background is a soft blur, focusing all attention on the intricate mechanics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFgZIs4hoXe05tO88xd1Mp1bxZ_vQkX0cNQpbPStBSghlmL1StdAzohaAWkRPyfTE5IQU5vNdhEafzcEALoh_mZzXavHn3uI-joU4Gw-wpzKeDLOfua1Ga0aVhHlyUtc9vYkGKyvby5jVuN-sJ-9KGrSZ8ZtJuFy1ZvxYqIbV1WrIcNDUkFCF-LZ79VB9FZoUjlR7qo_9KaMIY60BUNVz89TZIu2iG1ECw305T188VLqOvh9Ajblee"/>
+<div class="p-stack-md">
+<div class="flex items-center gap-2 mb-stack-sm text-xs text-on-surface-variant font-label-md">
+<span class="font-bold text-on-surface">r/MacroPorn</span> • <span>Posted by u/lenscap</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-stack-md">Inside an automatic watch movement [OC]</h3>
+<div class="flex items-center gap-4 text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">arrow_upward</span> 18.5k</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">chat_bubble</span> 156</span>
+</div>
+</div>
+</div>
+<!-- Link/Article Post -->
+<div class="masonry-item bg-surface-container-lowest p-stack-lg rounded-2xl border border-outline-variant hover:border-primary-fixed-dim transition-colors cursor-pointer flex flex-col">
+<div class="flex items-center gap-2 mb-stack-sm text-xs text-on-surface-variant font-label-md">
+<span class="font-bold text-on-surface">r/space</span> • <span>Posted by u/stargazer</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-stack-sm">James Webb Telescope discovers new exoplanet with potential signs of water vapor</h3>
+<div class="mt-stack-sm mb-stack-md border border-outline-variant rounded-xl overflow-hidden bg-surface-container flex h-24">
+<div class="p-3 flex-grow flex flex-col justify-center min-w-0">
+<span class="text-xs font-bold text-on-surface truncate">nasa.gov/news/jws...</span>
+<span class="text-xs text-on-surface-variant line-clamp-2 mt-1">Official release detailing the atmospheric composition findings of exoplanet K2-18b...</span>
+</div>
+<div class="w-24 h-full bg-surface-container-highest shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">public</span>
+</div>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant font-label-md text-label-md mt-auto">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">arrow_upward</span> 32.1k</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">chat_bubble</span> 1.2k</span>
+</div>
+</div>
+<!-- Short Post -->
+<div class="masonry-item bg-surface-container-lowest p-stack-lg rounded-2xl border border-outline-variant hover:border-primary-fixed-dim transition-colors cursor-pointer">
+<div class="flex items-center gap-2 mb-stack-sm text-xs text-on-surface-variant font-label-md">
+<span class="font-bold text-on-surface">r/Showerthoughts</span> • <span>Posted by u/thinker</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-stack-md">Watermelons are basically edible water bottles that you don't have to recycle.</h3>
+<div class="flex items-center gap-4 text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">arrow_upward</span> 55.3k</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">chat_bubble</span> 890</span>
+</div>
+</div>
+<!-- Discussion Post -->
+<div class="masonry-item bg-surface-container-lowest p-stack-lg rounded-2xl border border-outline-variant hover:border-primary-fixed-dim transition-colors cursor-pointer border-l-4 border-l-secondary">
+<div class="flex items-center gap-2 mb-stack-sm text-xs text-on-surface-variant font-label-md">
+<span class="font-bold text-on-surface">r/movies</span> • <span>Posted by u/cinephile</span>
+</div>
+<div class="inline-flex items-center gap-1 bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded text-[10px] font-bold mb-2 uppercase tracking-wider">
+                            Discussion
+                        </div>
+<h3 class="font-title-md text-title-md text-on-surface mb-stack-sm">What is a movie that completely changes genre halfway through, and actually pulls it off?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-3 mb-stack-md">Obviously From Dusk Till Dawn is the classic example, but I'm looking for others that maybe are a bit more subtle about the transition. Something where the first act feels like a standard drama and then...</p>
+<div class="flex items-center gap-4 text-on-surface-variant font-label-md text-label-md">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">arrow_upward</span> 11.2k</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">chat_bubble</span> 4.5k</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 lg:hidden bg-surface-container-lowest border-t border-outline-variant shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container rounded-lg p-2 transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md-mobile text-label-md-mobile text-[10px] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="font-label-md-mobile text-label-md-mobile text-[10px] mt-1">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container rounded-lg p-2 transition-colors" href="#">
+<span class="material-symbols-outlined text-3xl text-primary-container">add_circle</span>
+<span class="font-label-md-mobile text-label-md-mobile text-[10px] mt-1 sr-only">Create</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container rounded-lg p-2 transition-colors relative" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-2 w-2 h-2 bg-error rounded-full"></span>
+<span class="font-label-md-mobile text-label-md-mobile text-[10px] mt-1">Notifications</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container rounded-lg p-2 transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md-mobile text-label-md-mobile text-[10px] mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RECTO - Home Feed</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config from Guidance -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e1e8fd",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#c3c0ff",
+                        "background": "#f9f9ff",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#141b2b",
+                        "surface": "#f9f9ff",
+                        "tertiary-container": "#006e4b",
+                        "on-secondary-fixed": "#25005a",
+                        "on-error": "#ffffff",
+                        "secondary": "#712ae2",
+                        "secondary-fixed": "#eaddff",
+                        "outline-variant": "#c7c4d8",
+                        "primary-container": "#4f46e5",
+                        "inverse-surface": "#293040",
+                        "surface-container": "#e9edff",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d3daef",
+                        "on-primary-fixed": "#0f0069",
+                        "on-tertiary-fixed": "#002113",
+                        "secondary-container": "#8a4cfc",
+                        "surface-variant": "#dce2f7",
+                        "on-secondary-container": "#fffbff",
+                        "tertiary-fixed": "#6ffbbe",
+                        "on-primary-container": "#dad7ff",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-surface-variant": "#464555",
+                        "surface-container-low": "#f1f3ff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "tertiary": "#005338",
+                        "on-tertiary-container": "#67f4b7",
+                        "surface-bright": "#f9f9ff",
+                        "inverse-on-surface": "#edf0ff",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "surface-tint": "#4d44e3",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-container-highest": "#dce2f7",
+                        "on-surface": "#141b2b",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#3525cd",
+                        "outline": "#777587",
+                        "primary-fixed": "#e2dfff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "stack-xl": "40px",
+                        "stack-md": "16px",
+                        "stack-lg": "24px",
+                        "stack-sm": "8px",
+                        "unit": "4px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Geist", "sans-serif"],
+                        "headline-lg-mobile": ["Geist", "sans-serif"],
+                        "body-md": ["Geist", "sans-serif"],
+                        "body-lg": ["Geist", "sans-serif"],
+                        "display-lg": ["Geist", "sans-serif"],
+                        "title-lg": ["Geist", "sans-serif"],
+                        "label-md": ["Geist", "sans-serif"],
+                        "display-sm": ["Geist", "sans-serif"],
+                        "headline-lg": ["Geist", "sans-serif"],
+                        "title-md": ["Geist", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "display-sm": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Geist', sans-serif;
+            background-color: #F9FAFB;
+        }
+        .hover-border-primary:hover {
+            border-color: rgba(79, 70, 229, 0.3); /* Primary-100 equivalent */
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pt-16">
+<!-- TopNavBar -->
+<nav class="bg-surface-container-lowest border-b border-outline-variant flat no shadows fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-16 max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<img alt="RECTO Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-Uc3afE5os7-Ss6iOfPqB4npB_SLwx2C-Za3Rcij9KKcOEHsFCuHqkUn9c6FStmD9nuhLcK660-GuxcSBw1qEzybmSgza1-Hv8yR5REqoM6zk09dkL_R3HmmNO2m2eCPRrenxGEQMlTT48JPWeihjk3_sIgTnNwIOq1eALKm4pdS0sfaiDyJh2CLNea-ZHi1idw7eUIhenvs9O6Dnb-ojuRy4svL9VwEUbbCPs-nKri41nUSFhyLM"/>
+<span class="font-headline-lg text-headline-lg font-black text-primary">RECTO</span>
+</div>
+<div class="flex-1 max-w-md mx-8 hidden md:block">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface border border-outline-variant rounded-full py-2 pl-10 pr-4 text-body-md font-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="Search communities, posts, people..." type="text"/>
+</div>
+</div>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-primary border-b-2 border-primary pb-1 font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">Home</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">Explore</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">Communities</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">Notifications</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-200" href="#">Messages</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary-container text-on-primary px-4 py-2 rounded-full font-label-md text-label-md hover:bg-primary transition-colors">Create Post</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A close up portrait of a young professional in a modern office space, wearing a casual sweater, bright neutral lighting, high-quality digital photography, conveying an approachable and friendly vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqqtcJCF3HBDbGv0GfV66WYbi5D7_7C_-msxRAM0GjP9SiKk0qRRkx5yjHCsBgygOlX1bpljRLz5wNORz-VP78UPsTy-MkiOiJswAWMqZdPkNaAA6saCyHvTmcJiYWUX1ESajhnMzIE9HWSxoCK5W84r3-gvyuFEU5A7vGlTDyhJdYA9gJsHKTnvC-om9JIf0eMffxhzx4dZEa_gntVLPP3h2cTWRaWW2BbAwe58NZrYueI6HQvNiY"/>
+</div>
+</div>
+</nav>
+<!-- Main Layout -->
+<div class="max-w-container-max mx-auto w-full px-gutter md:px-gutter lg:px-0 lg:grid lg:grid-cols-12 gap-gutter mt-stack-md">
+<!-- SideNavBar (Left Sidebar) -->
+<aside class="hidden lg:flex flex-col lg:col-span-3 sticky top-24 h-[calc(100vh-96px)] py-stack-md pr-stack-md border-r border-outline-variant bg-surface">
+<nav class="flex flex-col gap-unit">
+<a class="flex items-center gap-stack-md bg-secondary-container text-on-secondary-container rounded-xl px-4 py-3 font-bold font-label-md text-label-md scale-[0.98] transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+                    Home
+                </a>
+<a class="flex items-center gap-stack-md text-on-surface-variant px-4 py-3 hover:bg-surface-container-low rounded-xl font-label-md text-label-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined">explore</span>
+                    Explore
+                </a>
+<a class="flex items-center gap-stack-md text-on-surface-variant px-4 py-3 hover:bg-surface-container-low rounded-xl font-label-md text-label-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+                    Communities
+                </a>
+<a class="flex items-center gap-stack-md text-on-surface-variant px-4 py-3 hover:bg-surface-container-low rounded-xl font-label-md text-label-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+                    Saved
+                </a>
+<a class="flex items-center gap-stack-md text-on-surface-variant px-4 py-3 hover:bg-surface-container-low rounded-xl font-label-md text-label-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined">person_add</span>
+                    Following
+                </a>
+</nav>
+</aside>
+<!-- Center Feed -->
+<main class="lg:col-span-6 flex flex-col gap-stack-lg pb-stack-xl">
+<!-- Create Post Card -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant p-stack-lg transition-colors duration-200 hover-border-primary">
+<div class="flex gap-4 mb-4">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant shrink-0">
+<img class="w-full h-full object-cover" data-alt="A close up portrait of a young professional in a modern office space, wearing a casual sweater, bright neutral lighting, high-quality digital photography, conveying an approachable and friendly vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_oLrNRZIn3EaWk9aBMAkJkqeuUbc8LTSBEuIw-QrqP5CbqIu7SlDvn2cFEbf-nG4R5lE_GvLARclFAlSoM_mxT9SfF9rt5x7Cr_ainyVd2XmvLA6osXYHDoFGv2L8WeKpMXfronx7iwrvuvHFaYdAsO-HTsUp_PS2xT8eOJ-mCNS_TnG13ybHbfvvFvuuf8FgJkHMFOvQCy8XDoNOIf8hNAf-KdX-8Zzp2VQdaVY-mHbcityfaomV"/>
+</div>
+<input class="w-full bg-surface border border-outline-variant rounded-xl px-4 py-2 text-body-md font-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" placeholder="Share your thoughts, Alex..." type="text"/>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant pt-3 mt-3">
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-surface-container-low text-on-surface-variant font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[20px] text-primary">image</span> Photo
+                        </button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-surface-container-low text-on-surface-variant font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[20px] text-tertiary">videocam</span> Video
+                        </button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-surface-container-low text-on-surface-variant font-label-md text-label-md transition-colors hidden sm:flex">
+<span class="material-symbols-outlined text-[20px] text-secondary">poll</span> Poll
+                        </button>
+</div>
+<button class="bg-primary-container text-on-primary px-4 py-1.5 rounded-full font-label-md text-label-md hover:bg-primary transition-colors">Post</button>
+</div>
+</div>
+<!-- Filter Tabs -->
+<div class="flex gap-4 border-b border-outline-variant pb-2 overflow-x-auto no-scrollbar">
+<button class="font-title-md text-title-md text-primary font-bold border-b-2 border-primary pb-2 px-2 whitespace-nowrap">For You</button>
+<button class="font-title-md text-title-md text-on-surface-variant hover:text-primary pb-2 px-2 whitespace-nowrap transition-colors">Following</button>
+<button class="font-title-md text-title-md text-on-surface-variant hover:text-primary pb-2 px-2 whitespace-nowrap transition-colors">Latest</button>
+<button class="font-title-md text-title-md text-on-surface-variant hover:text-primary pb-2 px-2 whitespace-nowrap transition-colors">Popular</button>
+</div>
+<!-- Feed Posts -->
+<div class="flex flex-col gap-stack-md">
+<!-- Post 1: Alex - Tech -->
+<article class="bg-surface-container-lowest rounded-2xl border border-outline-variant p-stack-lg transition-colors duration-200 hover-border-primary">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant shrink-0">
+<img class="w-full h-full object-cover" data-alt="A close up portrait of a young professional in a modern office space, wearing a casual sweater, bright neutral lighting, high-quality digital photography, conveying an approachable and friendly vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7U2kqTSFmHTtTwhEvC4SJk8NTqrxPVgTNKwZTRdhFjcTr8SJHyziGQQqxHCu8BJu_CF_bp2utCjxqwFSWJ-uC6bGc77lGRSUcqq8t5JhMZ6YkPK-jn3SLMO9IHMH-MDmoPKTxo-V4b0HM4bKtmsX_EhJ6gEyhwle0T5U3IQa1ISJ3S-PW-1msElNRvYiTL7tmzFRzvcBkTnOb6ZjPyYvhEK3mYsaG5I3fdeqdSw5b2rRaYwDcJngK"/>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md font-semibold text-on-surface">Alex</span>
+<span class="bg-surface-container-high px-2 py-0.5 rounded-full font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">code</span> Technology
+                                    </span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant text-xs">2 hours ago</span>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<h2 class="font-title-lg text-title-lg font-bold mb-2 text-on-surface">What's the most useful programming language to learn in 2026?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-4">
+                        I'm looking to pivot my career more towards backend systems and maybe some AI integration. I already know JS/TS well. Should I focus on Rust for performance, Go for simplicity, or Python to stay aligned with the AI ecosystem? Thoughts?
+                    </p>
+<div class="flex items-center justify-between border-t border-outline-variant pt-3 mt-2">
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md">
+<span class="material-symbols-outlined text-[20px]">thumb_up</span> 142
+                            </button>
+<button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md">
+<span class="material-symbols-outlined text-[20px]">chat_bubble_outline</span> 56
+                            </button>
+<button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md">
+<span class="material-symbols-outlined text-[20px]">repeat</span> 12
+                            </button>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">share</span></button>
+</div>
+</article>
+<!-- Post 2: Image Post -->
+<article class="bg-surface-container-lowest rounded-2xl border border-outline-variant p-stack-lg transition-colors duration-200 hover-border-primary">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of a female designer with glasses, looking creatively focused, studio lighting, modern tech environment background, crisp details, soft warm color grading." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu-qnTpFngVv-eu9-mWggtcm2u6EdoTufvEqgA8VFlynF-DBmLodtJmCYpPJNstqtBoNIeXyftO7sa0FUl6vgVphWt-VNQ-aumG7_fXczsGRCwe_XiWB-VqradzDncoZcBIFv8XAqfA-FlEMX88YVUceZBGOnEHSaADLtzVN2iZ1cfe9YOj7gC7gprqEFMQ-cKemLonuWJmCiNZAY36zM62VZReY7kFLYIJFAPn2VSb-eHdXpDQ-0E"/>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md font-semibold text-on-surface">Sarah J.</span>
+<span class="bg-surface-container-high px-2 py-0.5 rounded-full font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">palette</span> Design
+                                    </span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant text-xs">4 hours ago</span>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-3">
+                        Just wrapped up the new UI kit for our upcoming mobile app. Really leaned into the fluid grid and soft tonal layers. What do you guys think of the typography hierarchy here?
+                    </p>
+<div class="w-full h-64 rounded-xl overflow-hidden mb-4 border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A high fidelity mockup of a modern mobile application UI, featuring a clean minimalist design, soft drop shadows, pastel color palette, displaying a dashboard with rounded cards and elegant sans-serif typography, highly detailed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn5WDgA9X0PyF6AxGOghpL8mcZWIzhl3cP-PV8h8HejNSOboy-mVcstUGW5_YsCODKjhOloUD6QVg-Pg0onTb_6-R7mpToDBq3ytiBEvRQRMTxZP-nGHfRyhOhbEk2Q3HtVh_6jOJGnuyzRROAXFUHeJpFazPBO8wlrqfAP5kTWYcnZjmqNxv78SFg6L3DAjzKk7bnlo16hnBayTX71gROZLxboatK3kPCJRZhwcmgj2djeh1F6LlW"/>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant pt-3 mt-2">
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md">
+<span class="material-symbols-outlined text-[20px]">thumb_up</span> 389
+                            </button>
+<button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md">
+<span class="material-symbols-outlined text-[20px]">chat_bubble_outline</span> 84
+                            </button>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">share</span></button>
+</div>
+</article>
+<!-- Post 3: Short Text -->
+<article class="bg-surface-container-lowest rounded-2xl border border-outline-variant p-stack-lg transition-colors duration-200 hover-border-primary">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant shrink-0">
+<img class="w-full h-full object-cover" data-alt="Avatar of a casual user, bright outdoor setting, smiling, vibrant colors, clear daytime lighting, shallow depth of field, high resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrg3FawZA-P5YK_Oz94wCeVVISoTQck3x3HsA704yAfZpqR72Mo5q3t4I1apnjrZo77Fr4my0mANfRGeEWNcpXxW7JbkKSa_Um0qbIR1BnuHFvLkU5QmQp5GW0yd-0BLVfg2nb89cqa5-T-fZBBwW7tDMWELwQDBJaa38POp0lIJovU6oczFDd0q-h6ES8mCJgXRxFD0yFxIm5nWZthm39Q5mMyhRnNLH-op5xM3R8SNS3PldzpSNR"/>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md font-semibold text-on-surface">Marcus</span>
+<span class="bg-surface-container-high px-2 py-0.5 rounded-full font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">coffee</span> Casual
+                                    </span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant text-xs">5 hours ago</span>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-4 font-medium text-xl leading-relaxed">
+                        Unpopular opinion: Dark mode is overrated for reading long articles. The astigmatism glare is real. Light mode with low contrast backgrounds is the true elite way to read text on screens.
+                    </p>
+<div class="flex items-center justify-between border-t border-outline-variant pt-3 mt-2">
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md">
+<span class="material-symbols-outlined text-[20px]">thumb_up</span> 1.2k
+                            </button>
+<button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md">
+<span class="material-symbols-outlined text-[20px]">chat_bubble_outline</span> 450
+                            </button>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">share</span></button>
+</div>
+</article>
+</div>
+</main>
+<!-- Right Sidebar -->
+<aside class="hidden lg:flex flex-col lg:col-span-3 sticky top-24 h-[calc(100vh-96px)] py-stack-md pl-stack-md gap-stack-lg">
+<!-- Trending Topics -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant p-stack-md">
+<h3 class="font-title-lg text-title-lg font-bold mb-4 text-on-surface">Trending</h3>
+<div class="flex flex-col gap-3">
+<a class="group block" href="#">
+<div class="font-label-md text-label-md text-on-surface-variant mb-0.5">Technology • Trending</div>
+<div class="font-title-md text-title-md font-semibold text-on-surface group-hover:text-primary transition-colors">#AI</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-sm">12.4k posts</div>
+</a>
+<a class="group block" href="#">
+<div class="font-label-md text-label-md text-on-surface-variant mb-0.5">Development • Trending</div>
+<div class="font-title-md text-title-md font-semibold text-on-surface group-hover:text-primary transition-colors">#Supabase</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-sm">8.1k posts</div>
+</a>
+<a class="group block" href="#">
+<div class="font-label-md text-label-md text-on-surface-variant mb-0.5">Design • Trending</div>
+<div class="font-title-md text-title-md font-semibold text-on-surface group-hover:text-primary transition-colors">#WebDesign</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-sm">5.6k posts</div>
+</a>
+</div>
+</div>
+<!-- Suggested Communities -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant p-stack-md">
+<h3 class="font-title-lg text-title-lg font-bold mb-4 text-on-surface">Suggested Communities</h3>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+<div>
+<div class="font-title-md text-title-md font-semibold text-on-surface text-sm">Startups</div>
+<div class="font-label-md text-label-md text-on-surface-variant">24k members</div>
+</div>
+</div>
+<button class="bg-surface-container-low text-primary px-3 py-1.5 rounded-full font-label-md text-label-md hover:bg-surface-container-high transition-colors font-medium">Join</button>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">sports_esports</span>
+</div>
+<div>
+<div class="font-title-md text-title-md font-semibold text-on-surface text-sm">Gaming</div>
+<div class="font-label-md text-label-md text-on-surface-variant">105k members</div>
+</div>
+</div>
+<button class="bg-surface-container-low text-primary px-3 py-1.5 rounded-full font-label-md text-label-md hover:bg-surface-container-high transition-colors font-medium">Join</button>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</body></html>

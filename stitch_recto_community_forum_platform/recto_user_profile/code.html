@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Profile | RECTO</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-primary": "#c3c0ff",
+                      "surface-bright": "#f9f9ff",
+                      "surface-tint": "#4d44e3",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#6ffbbe",
+                      "tertiary-container": "#006e4b",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#e9edff",
+                      "primary-fixed": "#e2dfff",
+                      "on-primary-fixed": "#0f0069",
+                      "on-background": "#141b2b",
+                      "surface-container-low": "#f1f3ff",
+                      "on-tertiary-fixed-variant": "#005236",
+                      "primary": "#3525cd",
+                      "tertiary": "#005338",
+                      "on-secondary-fixed": "#25005a",
+                      "background": "#f9f9ff",
+                      "tertiary-fixed-dim": "#4edea3",
+                      "surface-dim": "#d3daef",
+                      "outline": "#777587",
+                      "surface": "#f9f9ff",
+                      "primary-container": "#4f46e5",
+                      "surface-container-highest": "#dce2f7",
+                      "surface-variant": "#dce2f7",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "outline-variant": "#c7c4d8",
+                      "on-secondary-fixed-variant": "#5a00c6",
+                      "secondary-fixed": "#eaddff",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "inverse-surface": "#293040",
+                      "on-secondary-container": "#fffbff",
+                      "on-tertiary-container": "#67f4b7",
+                      "surface-container-high": "#e1e8fd",
+                      "secondary": "#712ae2",
+                      "secondary-fixed-dim": "#d2bbff",
+                      "on-surface-variant": "#464555",
+                      "secondary-container": "#8a4cfc",
+                      "on-primary": "#ffffff",
+                      "inverse-on-surface": "#edf0ff",
+                      "on-error-container": "#93000a",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-container": "#dad7ff",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed": "#002113",
+                      "on-surface": "#141b2b",
+                      "on-error": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px",
+                      "2xl": "1rem"
+              },
+              "spacing": {
+                      "stack-md": "16px",
+                      "container-max": "1280px",
+                      "unit": "4px",
+                      "margin-mobile": "16px",
+                      "stack-xl": "40px",
+                      "stack-lg": "24px",
+                      "gutter": "24px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Geist", "sans-serif"],
+                      "title-lg": ["Geist", "sans-serif"],
+                      "display-sm": ["Geist", "sans-serif"],
+                      "headline-sm": ["Geist", "sans-serif"],
+                      "title-md": ["Geist", "sans-serif"],
+                      "headline-lg-mobile": ["Geist", "sans-serif"],
+                      "headline-lg": ["Geist", "sans-serif"],
+                      "label-md": ["Geist", "sans-serif"],
+                      "display-lg": ["Geist", "sans-serif"],
+                      "body-md": ["Geist", "sans-serif"]
+              },
+              "fontSize": {
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "display-sm": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "title-md": ["18px", {"lineHeight": "26px", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Geist', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen">
+<!-- TopNavBar (Mobile Only) -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-margin-mobile md:px-gutter max-w-container-max mx-auto bg-surface dark:bg-inverse-surface w-full h-16 md:hidden">
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant p-2 -ml-2">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<span class="font-display-sm text-display-sm font-bold text-primary dark:text-primary-fixed-dim">RECTO</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant p-2">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="text-on-surface-variant p-2">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<div class="max-w-container-max mx-auto md:flex relative pt-16 md:pt-0">
+<!-- SideNavBar (Desktop) -->
+<nav class="h-screen w-64 hidden lg:flex flex-col bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline fixed left-0 top-0 h-screen p-stack-md z-40">
+<div class="mb-stack-xl px-4 pt-4">
+<h1 class="font-headline-lg text-headline-lg font-black text-primary dark:text-primary-fixed-dim tracking-tight">RECTO</h1>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">Community Platform</p>
+</div>
+<ul class="flex flex-col gap-2 flex-grow">
+<li>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors duration-200 font-title-md text-title-md group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" data-icon="home">home</span>
+<span>Home</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors duration-200 font-title-md text-title-md group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" data-icon="explore">explore</span>
+<span>Explore</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors duration-200 font-title-md text-title-md group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" data-icon="groups">groups</span>
+<span>Communities</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-primary dark:text-primary-fixed-dim font-bold bg-primary-container/10 font-title-md text-title-md Active: scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="person" data-weight="fill" style="font-variation-settings: 'FILL' 1;">person</span>
+<span>Profile</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors duration-200 font-title-md text-title-md group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" data-icon="bookmark">bookmark</span>
+<span>Saved</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto pt-stack-md border-t border-outline-variant">
+<button class="w-full bg-primary-container text-on-primary py-3 rounded-xl font-title-md text-title-md hover:bg-primary transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit_square">edit_square</span>
+                    New Post
+                </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-grow w-full lg:ml-64 lg:mr-80 min-h-screen">
+<!-- Profile Header -->
+<div class="bg-surface relative pb-stack-lg border-b border-outline-variant">
+<!-- Cover Image -->
+<div class="w-full h-48 md:h-64 bg-surface-container-high relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A wide abstract digital art landscape featuring vibrant indigo and violet geometric waves rolling across a light gray background, high-key lighting, modern corporate aesthetic, clean and energetic mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpOhWA4ZM8280lRwpg9bdOLmGWYiIvpTaU7q5Fufzl_VOQZEIoO9HFlpQ1JgNMmyHE2z1Es0GEir2uHpY87DlXedsOw60f4f17OGFPCSgnQdBQFfne-KDXzmDoM5qcH_hoiNjlumD4GkqkH6QEW2WR0Ds4sxxAW8zL48mhOSn6NVco61pDYmSu2_GnaEHO0xu3mdQpUZSXFLiciCi6okuH97zi2bT-97mOnIXN8cxjIiHjQOnfcSGg"/>
+<!-- Gradient overlay for subtle blend -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+</div>
+<!-- Avatar & Actions -->
+<div class="px-margin-mobile md:px-gutter relative -mt-16 sm:-mt-20 flex justify-between items-end">
+<div class="relative group cursor-pointer">
+<img class="w-32 h-32 sm:w-40 sm:h-40 rounded-full border-4 border-surface object-cover bg-surface-container" data-alt="A close-up portrait of a young professional wearing modern minimalist clothing against a clean white background, high-key soft lighting, vivid purple accent light catching the edge of their shoulder, energetic and approachable." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDi8hVF3nz8G1XWGkOTEY_-bNKTcSyJY1uIX5GbGdHEoV8yAnEX2T7ZAjBekghBNF3mBMPQiBg-kDPMAjFN_Mj5CWxgkAHJpxEnr1VPY9MKkJ4hCxsBMrAVyl-Yb6mtXJNOtCkBfGZvBoryRc4NwCcvqgPKvP6WwOkhwHtUMtcpMHjELPOm0-j6mF2rsGxQDVGX15lgAo3QXIH1mb9cqmZCN-98O2fPEcX3To1qDnMDmQFNmf8V5x5"/>
+<div class="absolute inset-0 bg-black/40 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[32px]" data-icon="photo_camera">photo_camera</span>
+</div>
+</div>
+<div class="mb-2 sm:mb-4">
+<button class="bg-surface border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors font-title-md text-title-md px-6 py-2 rounded-full hidden sm:block">
+                            Edit Profile
+                        </button>
+<!-- Mobile Edit Button (Icon) -->
+<button class="bg-surface border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors p-2 rounded-full sm:hidden">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</div>
+</div>
+<!-- Profile Info -->
+<div class="px-margin-mobile md:px-gutter mt-4">
+<h2 class="font-display-sm text-display-sm md:text-[32px] text-on-surface leading-tight">Alex Rivera</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">@arivera</p>
+<div class="mt-4 font-body-lg text-body-lg text-on-surface max-w-2xl">
+<p>Digital designer exploring the intersection of community, minimal interfaces, and high-velocity systems. Building tools for creatives. 🎨✨</p>
+</div>
+<div class="flex items-center gap-2 mt-3 text-on-surface-variant font-body-md text-body-md">
+<span class="material-symbols-outlined text-[18px]" data-icon="location_on">location_on</span>
+<span>San Francisco, CA</span>
+<span class="mx-2 text-outline-variant">•</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="link">link</span>
+<a class="text-primary hover:underline" href="#">alexrivera.design</a>
+<span class="mx-2 text-outline-variant">•</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="calendar_month">calendar_month</span>
+<span>Joined March 2023</span>
+</div>
+<!-- Stats -->
+<div class="flex items-center gap-6 mt-6">
+<a class="flex gap-1 items-baseline hover:underline decoration-outline-variant underline-offset-4" href="#">
+<span class="font-title-lg text-title-lg text-on-surface">1,245</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Following</span>
+</a>
+<a class="flex gap-1 items-baseline hover:underline decoration-outline-variant underline-offset-4" href="#">
+<span class="font-title-lg text-title-lg text-on-surface">14.2k</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Followers</span>
+</a>
+<div class="flex gap-1 items-baseline">
+<span class="font-title-lg text-title-lg text-on-surface">342</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Posts</span>
+</div>
+</div>
+</div>
+<!-- Profile Tabs -->
+<div class="flex mt-8 border-b border-outline-variant px-margin-mobile md:px-gutter overflow-x-auto hide-scrollbar">
+<button class="px-4 py-3 font-title-md text-title-md text-primary border-b-2 border-primary whitespace-nowrap">Posts</button>
+<button class="px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">Replies</button>
+<button class="px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">Media</button>
+<button class="px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">Saved</button>
+</div>
+</div>
+<!-- Feed Content -->
+<div class="p-margin-mobile md:p-gutter flex flex-col gap-stack-md bg-background">
+<!-- Pinned Post Card -->
+<article class="bg-surface border border-outline-variant p-stack-lg rounded-2xl hover:border-primary-fixed transition-colors duration-200 group">
+<div class="flex items-center gap-2 text-primary font-label-md text-label-md mb-3">
+<span class="material-symbols-outlined text-[16px]" data-icon="push_pin">push_pin</span>
+<span>Pinned Post</span>
+</div>
+<div class="flex gap-4">
+<img class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="Small avatar, identical close-up portrait of the young professional from the header, clean white background, purple accent light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHn5JiE0RbW7RC-kORVDy99ogfWozJvD17rYM5DbJcl2ISMr4NaxLvWo57so6ESFb8_qjEIxyQmpk2YdJmIo8GMJM-Rl5ebgYWDGGVKN-dCINe7BnK5vfnpeteK1RAzSfxwZAfWB9Moh4n9xs_bSLmyA0UZrWKxnlj_ymGWKjGfSpP-bXN1gSGLfBxVhoBmBMCvreRagi3uW4R4QfKNap-xa_yCeYddVxXM_dcVtC6pQTYqUJVrn8T"/>
+<div class="flex-grow">
+<div class="flex items-center justify-between">
+<div class="flex items-baseline gap-2">
+<h3 class="font-title-md text-title-md text-on-surface font-bold">Alex Rivera</h3>
+<span class="font-body-md text-body-md text-on-surface-variant">@arivera</span>
+<span class="text-outline-variant text-sm">•</span>
+<span class="font-body-md text-body-md text-on-surface-variant hover:underline cursor-pointer">Oct 12</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+<p class="mt-2 font-body-lg text-body-lg text-on-surface leading-relaxed">
+                                Just published a new case study on minimalist interface design for high-density community platforms. Thrilled to finally share this process! 🚀
+                            </p>
+<!-- Embedded Media -->
+<div class="mt-4 rounded-xl overflow-hidden border border-outline-variant h-64">
+<img class="w-full h-full object-cover" data-alt="A clean, highly aesthetic UI design mockup displaying a dashboard with organic card shapes, vibrant indigo accents, and generous white space. Light mode, modern corporate feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjmi-YEt7TQWNIx2iGOrZvct5yUo5agyBF5KXe7Bix-eJDI3vSCYpXPSUGLK0DS2AxlSzG-qbLdb4MEVmdOveHJwDbkr43TSYpmd-GJT_CRtLlVnFEL1TLG8YQ1hWPmLewFgbdUUXNK-gnNHlUkVyJCxyY3o_bQU4ZDbjvhbpcuWj1zK5Vv9qTZLCOTwgjfUR86Rc8fPlABR8V13ZbhqEeUBlMVBgpcr7KVp-paRv3ADKweuTEiVIC"/>
+</div>
+<!-- Actions -->
+<div class="flex items-center justify-between mt-4 max-w-md text-on-surface-variant">
+<button class="flex items-center gap-2 hover:text-primary transition-colors group/btn">
+<div class="p-2 rounded-full group-hover/btn:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="chat_bubble">chat_bubble</span>
+</div>
+<span class="font-body-md text-body-md">42</span>
+</button>
+<button class="flex items-center gap-2 hover:text-tertiary transition-colors group/btn">
+<div class="p-2 rounded-full group-hover/btn:bg-tertiary/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="repeat">repeat</span>
+</div>
+<span class="font-body-md text-body-md">12</span>
+</button>
+<button class="flex items-center gap-2 text-error hover:text-error transition-colors group/btn">
+<div class="p-2 rounded-full bg-error/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite" data-weight="fill" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<span class="font-body-md text-body-md">843</span>
+</button>
+<button class="flex items-center gap-2 hover:text-primary transition-colors group/btn">
+<div class="p-2 rounded-full group-hover/btn:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="bar_chart">bar_chart</span>
+</div>
+<span class="font-body-md text-body-md">12k</span>
+</button>
+<div class="flex items-center gap-2">
+<button class="hover:text-primary transition-colors p-2 rounded-full hover:bg-primary/10">
+<span class="material-symbols-outlined text-[20px]" data-icon="bookmark">bookmark</span>
+</button>
+<button class="hover:text-primary transition-colors p-2 rounded-full hover:bg-primary/10">
+<span class="material-symbols-outlined text-[20px]" data-icon="ios_share">ios_share</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- Standard Post Card -->
+<article class="bg-surface border border-outline-variant p-stack-lg rounded-2xl hover:border-primary-fixed transition-colors duration-200 group">
+<div class="flex gap-4">
+<img class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="Small avatar, identical close-up portrait of the young professional from the header, clean white background, purple accent light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJeSzWZR7VSp_eb3bblgS0AvnsijY5_xZRLCpeNQ-36W9m0LRzI_jaAVFg-gUe-RveyX9JyzucO-QjQLcUjsJ3yTLM5N-h6I_OX_W3JP3j9SKzV5UkBQKE_Q-Oa-Ms_0aX6D7hA0zHognZweNT4faB-KbiFbUAQkSdE3eZ8h5coEL7OsOQLvNLo-7IjwkBrWHNEVqHcUt_4f46NJm9Q5KAyzLkpQfRrXDTKZ61rS8WRGAKe8HjRpDy"/>
+<div class="flex-grow">
+<div class="flex items-center justify-between">
+<div class="flex items-baseline gap-2">
+<h3 class="font-title-md text-title-md text-on-surface font-bold">Alex Rivera</h3>
+<span class="font-body-md text-body-md text-on-surface-variant">@arivera</span>
+<span class="text-outline-variant text-sm">•</span>
+<span class="font-body-md text-body-md text-on-surface-variant hover:underline cursor-pointer">2h</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+<p class="mt-2 font-body-lg text-body-lg text-on-surface leading-relaxed">
+                                Really enjoying the new token system in Tailwind v4. The fluid layout transitions are incredibly smooth, and managing tonal palettes is a breeze now. Anyone else experimenting with it?
+                            </p>
+<!-- Actions -->
+<div class="flex items-center justify-between mt-4 max-w-md text-on-surface-variant">
+<button class="flex items-center gap-2 hover:text-primary transition-colors group/btn">
+<div class="p-2 rounded-full group-hover/btn:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="chat_bubble">chat_bubble</span>
+</div>
+<span class="font-body-md text-body-md">15</span>
+</button>
+<button class="flex items-center gap-2 hover:text-tertiary transition-colors group/btn">
+<div class="p-2 rounded-full group-hover/btn:bg-tertiary/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="repeat">repeat</span>
+</div>
+<span class="font-body-md text-body-md">3</span>
+</button>
+<button class="flex items-center gap-2 hover:text-error transition-colors group/btn">
+<div class="p-2 rounded-full group-hover/btn:bg-error/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite">favorite</span>
+</div>
+<span class="font-body-md text-body-md">128</span>
+</button>
+<button class="flex items-center gap-2 hover:text-primary transition-colors group/btn">
+<div class="p-2 rounded-full group-hover/btn:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="bar_chart">bar_chart</span>
+</div>
+<span class="font-body-md text-body-md">2.1k</span>
+</button>
+<div class="flex items-center gap-2">
+<button class="hover:text-primary transition-colors p-2 rounded-full hover:bg-primary/10">
+<span class="material-symbols-outlined text-[20px]" data-icon="bookmark">bookmark</span>
+</button>
+<button class="hover:text-primary transition-colors p-2 rounded-full hover:bg-primary/10">
+<span class="material-symbols-outlined text-[20px]" data-icon="ios_share">ios_share</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</article>
+</div>
+</main>
+<!-- Right Sidebar (Desktop) -->
+<aside class="hidden xl:block w-80 fixed right-0 top-0 h-screen overflow-y-auto bg-background p-stack-md pt-stack-xl border-l border-outline-variant border-opacity-50">
+<!-- Search -->
+<div class="relative mb-8">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-surface border border-outline-variant rounded-full py-3 pl-12 pr-4 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-outline" placeholder="Search RECTO" type="text"/>
+</div>
+<!-- Bento Suggestion Grid -->
+<div class="bg-surface rounded-2xl border border-outline-variant p-4 mb-6">
+<h3 class="font-title-lg text-title-lg text-on-surface mb-4 font-bold">You might like</h3>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Small circular avatar of a woman with short dark hair, smiling gently, light mode studio lighting, simple grey background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpX1f9yuelc8OAEbROS156ZRrWOoeeSJUE0RKYNhIzssO4sVyg2cf4WWLUEmfKChYF7XtKRPzxx3SZB3vZK3mygI5iIqbng1sxY-QY_k0Eax23ikpw2vTgxNsi-XSVkBp1yHuPUCbEgs1NOXXSN5NQVuSNbUmQExtNM-uVddEZL0y48IitgubGqDOYhfutIJ5YVZrbC7gUWhdCF4W6I_KKNGMFJe1mx7c2WM9pDOMl0Va9eBtb7T_z"/>
+<div>
+<p class="font-title-md text-title-md text-on-surface font-bold leading-tight">Sarah Chen</p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-tight">@schen_dev</p>
+</div>
+</div>
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-4 py-1.5 rounded-full hover:bg-primary transition-colors">
+                            Follow
+                        </button>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold font-title-md">
+                                 D
+                             </div>
+<div>
+<p class="font-title-md text-title-md text-on-surface font-bold leading-tight">Design Sys</p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-tight">@dsys_weekly</p>
+</div>
+</div>
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-4 py-1.5 rounded-full hover:bg-primary transition-colors">
+                            Follow
+                        </button>
+</div>
+</div>
+</div>
+<!-- Trending -->
+<div class="bg-surface rounded-2xl border border-outline-variant p-4">
+<h3 class="font-title-lg text-title-lg text-on-surface mb-4 font-bold">Trending Topics</h3>
+<div class="flex flex-col gap-4">
+<div class="group cursor-pointer">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Design • Trending</p>
+<p class="font-title-md text-title-md text-on-surface font-bold group-hover:text-primary transition-colors">#MinimalistUI</p>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">12.5k posts</p>
+</div>
+<div class="group cursor-pointer">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Technology • Trending</p>
+<p class="font-title-md text-title-md text-on-surface font-bold group-hover:text-primary transition-colors">Tailwind CSS v4</p>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">8,230 posts</p>
+</div>
+<div class="group cursor-pointer">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Community • Today</p>
+<p class="font-title-md text-title-md text-on-surface font-bold group-hover:text-primary transition-colors">Creator Economy</p>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">5,102 posts</p>
+</div>
+</div>
+</div>
+<footer class="mt-6 flex flex-wrap gap-x-3 gap-y-1 font-label-md text-label-md text-outline px-2">
+<a class="hover:underline" href="#">Terms of Service</a>
+<a class="hover:underline" href="#">Privacy Policy</a>
+<a class="hover:underline" href="#">Cookie Policy</a>
+<a class="hover:underline" href="#">Accessibility</a>
+<a class="hover:underline" href="#">Ads info</a>
+<span>© 2024 RECTO Corp.</span>
+</footer>
+</aside>
+</div>
+</body></html>

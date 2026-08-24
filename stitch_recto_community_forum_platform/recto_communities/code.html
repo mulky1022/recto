@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RECTO - Communities</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Custom scrollbar for right sidebar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #dce2f7; /* surface-variant */
+            border-radius: 4px;
+        }
+    </style>
+<!-- Tailwind Config -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#f9f9ff",
+                    "on-primary-container": "#dad7ff",
+                    "secondary-container": "#8a4cfc",
+                    "surface-container-low": "#f1f3ff",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "surface-container": "#e9edff",
+                    "surface-dim": "#d3daef",
+                    "outline-variant": "#c7c4d8",
+                    "error": "#ba1a1a",
+                    "secondary": "#712ae2",
+                    "inverse-on-surface": "#edf0ff",
+                    "tertiary": "#005338",
+                    "on-background": "#141b2b",
+                    "primary": "#3525cd",
+                    "on-secondary-container": "#fffbff",
+                    "on-surface": "#141b2b",
+                    "background": "#f9f9ff",
+                    "surface-container-highest": "#dce2f7",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "primary-fixed": "#e2dfff",
+                    "primary-container": "#4f46e5",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#006e4b",
+                    "on-secondary-fixed": "#25005a",
+                    "surface-tint": "#4d44e3",
+                    "on-primary-fixed": "#0f0069",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#464555",
+                    "secondary-fixed": "#eaddff",
+                    "error-container": "#ffdad6",
+                    "inverse-primary": "#c3c0ff",
+                    "surface-container-high": "#e1e8fd",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-container": "#67f4b7",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#6ffbbe",
+                    "inverse-surface": "#293040",
+                    "outline": "#777587",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "surface-variant": "#dce2f7",
+                    "surface-bright": "#f9f9ff",
+                    "on-tertiary-fixed": "#002113",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "container-max": "1280px",
+                    "stack-sm": "8px",
+                    "stack-xl": "40px",
+                    "stack-md": "16px",
+                    "margin-mobile": "16px",
+                    "stack-lg": "24px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "display-sm": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "headline-sm": ["Geist"],
+                    "title-lg": ["Geist"],
+                    "title-md": ["Geist"],
+                    "body-lg": ["Geist"],
+                    "body-md": ["Geist"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-sm": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "title-md": ["18px", {"lineHeight": "26px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        }
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased overflow-x-hidden">
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-surface-container-lowest fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-16 border-b border-outline-variant flat no shadows">
+<div class="flex items-center gap-gutter w-full max-w-container-max mx-auto">
+<!-- Brand -->
+<div class="font-headline-sm text-headline-sm font-black text-primary w-64 flex-shrink-0 lg:flex items-center">
+                RECTO
+            </div>
+<!-- Desktop Nav Links -->
+<nav class="hidden md:flex items-center gap-stack-lg flex-grow">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-md text-label-md" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-md text-label-md" href="#">Explore</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-label-md text-label-md scale-95 transition-transform duration-150 flex-col" href="#">Communities</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-md text-label-md" href="#">Notifications</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-md text-label-md" href="#">Messages</a>
+</nav>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-stack-md ml-auto">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container rounded-full border-none text-body-md font-body-md focus:ring-2 focus:ring-primary-container/20 focus:border-primary w-48 transition-all" placeholder="Search..." type="text"/>
+</div>
+<button class="hidden sm:flex bg-primary-container text-on-primary px-4 py-2 rounded-full font-label-md text-label-md hover:bg-primary transition-colors">
+                    Create Post
+                </button>
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant cursor-pointer" data-alt="A clean, modern avatar illustration of a user in a professional yet approachable corporate style, utilizing subtle indigo accents and a soft gray background. The style is flat, minimalist vector art with soft lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDF0ZUzbVT1zIZ505UXr76XMEdBgBgEJA-MJDx2pYkAw8KJoqtoCMtYI5ECbvm4lOR0c6qcssQmOskMbKLdtE86rLvYsLYG4F64vuufpM4Wl99MoLdMKUSLt-opFUGBL7n4qslRRZ4uOMAJDX9QZ-0P6AoirZ9XcjVULp2muP3AS1rRPjEyO0thri1DgPY9zXTAHWClDP7YTfW6h_rFU5sN1dSD2H-a24jlpBCjlVsIi9VY4665sjbo"/>
+</div>
+</div>
+</header>
+<!-- App Layout Container -->
+<div class="max-w-container-max mx-auto pt-16 flex min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-16 h-[calc(100vh-64px)] w-64 p-stack-lg border-r border-outline-variant bg-surface flat no shadows z-40 custom-scrollbar overflow-y-auto">
+<nav class="flex flex-col gap-stack-sm flex-grow mt-4">
+<a class="flex items-center gap-stack-md text-on-surface-variant px-4 py-3 hover:bg-surface-container-high rounded-xl font-label-md text-label-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+                    Home
+                </a>
+<a class="flex items-center gap-stack-md text-on-surface-variant px-4 py-3 hover:bg-surface-container-high rounded-xl font-label-md text-label-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined">explore</span>
+                    Explore
+                </a>
+<a class="flex items-center gap-stack-md bg-secondary-container text-on-secondary-container rounded-xl px-4 py-3 font-bold font-label-md text-label-md scale-[0.98] transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+                    Communities
+                </a>
+<a class="flex items-center gap-stack-md text-on-surface-variant px-4 py-3 hover:bg-surface-container-high rounded-xl font-label-md text-label-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+                    Saved
+                </a>
+<a class="flex items-center gap-stack-md text-on-surface-variant px-4 py-3 hover:bg-surface-container-high rounded-xl font-label-md text-label-md transition-all duration-200" href="#">
+<span class="material-symbols-outlined">person_add</span>
+                    Following
+                </a>
+</nav>
+<div class="mt-auto pt-stack-lg border-t border-outline-variant flex flex-col gap-stack-sm">
+<button class="w-full py-3 bg-surface-container-high text-on-surface hover:bg-surface-variant rounded-xl font-label-md text-label-md flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined">add</span> Create Post
+                </button>
+</div>
+</aside>
+<!-- Main Content Area (Offset by Sidebar on Desktop) -->
+<main class="flex-grow w-full lg:ml-64 px-margin-mobile md:px-gutter py-stack-lg flex gap-gutter pb-24 md:pb-8">
+<!-- Feed / Communities Grid -->
+<div class="flex-grow max-w-4xl">
+<!-- Page Header & Filters -->
+<div class="mb-stack-lg">
+<h1 class="font-display-sm text-display-sm text-on-background mb-stack-md">Discover Communities</h1>
+<!-- Search & Filter Row -->
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-stack-md">
+<!-- Search (Mobile/Tablet focus, but useful on desktop for local search) -->
+<div class="relative w-full sm:max-w-md">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-2xl text-body-md font-body-md focus:ring-2 focus:ring-primary-container/20 focus:border-primary transition-all" placeholder="Search communities..." type="text"/>
+</div>
+<!-- Chips -->
+<div class="flex items-center gap-unit overflow-x-auto pb-2 sm:pb-0 w-full sm:w-auto hide-scrollbar">
+<button class="flex-shrink-0 px-4 py-2 rounded-full bg-primary-container text-on-primary font-label-md text-label-md transition-colors">Popular</button>
+<button class="flex-shrink-0 px-4 py-2 rounded-full bg-surface-container text-on-surface hover:bg-surface-variant font-label-md text-label-md transition-colors">New</button>
+<button class="flex-shrink-0 px-4 py-2 rounded-full bg-surface-container text-on-surface hover:bg-surface-variant font-label-md text-label-md transition-colors">Trending</button>
+<button class="flex-shrink-0 px-4 py-2 rounded-full bg-surface-container text-on-surface hover:bg-surface-variant font-label-md text-label-md transition-colors">My Communities</button>
+</div>
+</div>
+</div>
+<!-- Grid of Community Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden hover:border-primary/50 transition-colors duration-200 group flex flex-col">
+<div class="h-24 w-full bg-surface-container relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="A futuristic, clean vector illustration of glowing tech nodes and subtle circuit board lines in varying shades of deep indigo and soft purple on a white background. Modern, minimalist, well-lit." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCa7SibcvaOnI4XoFisEoF-5eVxTG6CMdmmQfBF4R_fq8NaHdlyoBR2szgZ-IcTU9KGvFiMHqUupYt22fJCupk1y-3YSdsO499jlhgIzgTHhhD_98Wfp8RqkSgG0yH0M2UZBMc596j2wUaiSMTJQSgP9reDbZu7RvPzVeIpjdr3O7mMTK_ABBlTFy5vS-fhhkFbUcErYePj1nSDvrQCy2HbHKp9lpoLEgWYmd5db4tfaY7L8F1n-9tu')"></div>
+</div>
+<div class="px-stack-lg pb-stack-lg flex-grow flex flex-col relative">
+<!-- Icon overlapping banner -->
+<div class="w-16 h-16 rounded-xl border-4 border-surface-container-lowest bg-surface-bright flex items-center justify-center -mt-8 relative z-10 overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A clean, flat modern logo design for a technology community. It features a stylized abstract geometric shape resembling a microchip or brain, colored in vibrant primary indigo against a pristine white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3B4MvySdjGKzF0EO_sAIeKJkEkCToqWK9Z9b1WSXFes5z3lyho-heXDluJV10FWBKUagjFHG_8OV8UTWBDaCjKe2o7Yd1CTjWPVAHurxx12rVrWOWSgHasYi3SMHNDmWnbhAW-boAVhcni6WV86jraEyq4AHLTPPa8hhqlQpWd710u8V_bHwPJdaAEXjkj_zEhyWwUHYPK11IPfH7BH_RbdpGMO5pvpoHC0DAcrHZZa9vVY_QltNC"/>
+</div>
+<div class="mt-stack-sm flex items-start justify-between gap-2">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">r/Technology</h3>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">4.2M members</p>
+</div>
+<button class="bg-primary-container text-on-primary px-4 py-1.5 rounded-full font-label-md text-label-md hover:bg-primary transition-colors">Join</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-stack-md line-clamp-2">
+                                Discussions about the latest developments in tech, software, hardware, and the future of human-computer interaction.
+                            </p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden hover:border-primary/50 transition-colors duration-200 group flex flex-col">
+<div class="h-24 w-full bg-surface-container relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="A soft, beautiful minimalist landscape vector illustration featuring abstract rolling hills and a sun rendered in monochromatic soft purple tones against a bright white background. Calming and modern." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDDSEuYLZg1TYYIIBcb2riBX2sL0Fnfjczh8sYLq5lhMLZwPmStr_g6jEB43fy84uOrTQcASLu3RfsapsHyvtVnW_U5Axbe6eEXaFFcz8Txw1bLkPMf-SkvvHL0ojxQDbTHlj6ddAwjUDXPPU25Cwo8YroMLq2pNWtuAnkdHcySH3dzgHQM_dDCwL4qYITaie238ilR825aGy5GtrHig-ECKeN4emEPwJp4MN_NGwubcKQAY9EA9i_e')"></div>
+</div>
+<div class="px-stack-lg pb-stack-lg flex-grow flex flex-col relative">
+<div class="w-16 h-16 rounded-xl border-4 border-surface-container-lowest bg-surface-bright flex items-center justify-center -mt-8 relative z-10 overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A simple, minimalist icon of a leaf or plant shoot rendered in a soft secondary purple hue on a stark white background. Flat, modern corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-e1jahD8_KrhsBncMvNBytmKBiIvY8r3SS3sJUIZwISUjtGNFYzL2FI_r1xioXQholUGZBLSxvIdlViFEqm6TDiCRvEKik0KToGGf6J044-A-CNW2-9IK2lu-O8t_nDuNlS_DkY8asZ5J8teKWP5kf4eAi4jEFlu9CyVL3-ECv2dZX-tab3i4iJtb7ylIAIkSTINIyi_QsKfrO5OTg2tMhOyM0tIIsLKFyS2_Ph_TTNn00QagZCVy"/>
+</div>
+<div class="mt-stack-sm flex items-start justify-between gap-2">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">r/Design</h3>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">1.8M members</p>
+</div>
+<button class="bg-primary-container text-on-primary px-4 py-1.5 rounded-full font-label-md text-label-md hover:bg-primary transition-colors">Join</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-stack-md line-clamp-2">
+                                A community for designers to share work, discuss UI/UX trends, critique portfolios, and talk about the business of design.
+                            </p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden hover:border-primary/50 transition-colors duration-200 group flex flex-col">
+<div class="h-24 w-full bg-surface-container relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="An abstract layout of financial charts and ascending arrows composed of soft glowing lines in indigo and teal on a crisp white backdrop. High-key lighting, modern corporate vibe." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCmboV6XKXbG39z-roApnk9AyVHizyJzY6yuxJA41y9b5XmixL12vYZLxkbAYrczv2fIY7-k60J_1m9RTwbI-y5jMtzmTRVPVqgUAZCfJxKY37v8VYA20Hn25t0FYF0aKI6LBZMMaNpV8A1yi94TwsUvI1VwGWVkgCiIu93fym_OaRUE3CK97idxOFwOfWXLTi_vj165SmlKthGDejY7B3ISr2oItVbroiTVkEv_lNDr_hFpmTZhj3R')"></div>
+</div>
+<div class="px-stack-lg pb-stack-lg flex-grow flex flex-col relative">
+<div class="w-16 h-16 rounded-xl border-4 border-surface-container-lowest bg-surface-bright flex items-center justify-center -mt-8 relative z-10 overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A modern icon representing a stylized bull or stock chart arrow, created with clean, rounded geometry and colored in deep indigo against a white square." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiOV0V-3ASVefeFIHNolBrymCBJ6qiflUbIbP4akBeZLSTcVR3DHxcBtpVean-Lm3V-XbkGOEysgpcmTidxmGxy7mTMRR6wz4eaw4G5KEwLrYqDss2wBYetxVb-aXhmirJ96vbAIUGheVfTY42vOmHhESzRg1KEQWVcUtnLGwLXPhwj3kQoSv5asctHKv2ATUDjObv2pXq13WYeQ3g9XOdt2Q1NHXE9zf55yqvraC0855_ShNhQ1y_"/>
+</div>
+<div class="mt-stack-sm flex items-start justify-between gap-2">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">r/Investing</h3>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">2.4M members</p>
+</div>
+<button class="bg-primary-container text-on-primary px-4 py-1.5 rounded-full font-label-md text-label-md hover:bg-primary transition-colors">Join</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-stack-md line-clamp-2">
+                                The central hub for discussing markets, stocks, bonds, personal finance, and long-term investing strategies.
+                            </p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden hover:border-primary/50 transition-colors duration-200 group flex flex-col">
+<div class="h-24 w-full bg-surface-container relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="A clean, geometric pattern of floating 3D cubes in very subtle, soft shades of primary indigo and white, creating a sense of structure and building. Bright, ambient lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBRsTFVCM1U6cb8cSkYJQvxA5Wppm2i6jcJHuuOf-sZoEMmM_GPr1V7D8iez641ubjJXaaPYWK_cesZ_j7i_o2CizVEe4GhSrH59j92EPcOggfONC6Dlkevvg3U3jjQlv4FVwvAX_N_A7gRr6tmxA4_1Ss9r_1HXdYu133JJnYDa6zsydNlf1zA0e1iQ_LtY4YQQ465IJ2MhYFB01QjhvwenUVvHBf2BRCaKkvfmulC-jKZkJdwCDzI')"></div>
+</div>
+<div class="px-stack-lg pb-stack-lg flex-grow flex flex-col relative">
+<div class="w-16 h-16 rounded-xl border-4 border-surface-container-lowest bg-surface-bright flex items-center justify-center -mt-8 relative z-10 overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A flat vector illustration icon of a stylized wrench and hammer crossed, or a geometric wrench, utilizing vibrant indigo and purple tones on a white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZwkFTMBU8PZXRH8B_DaxwVo8eWMjpi3O5ftludw4PXY49EG_xdGIWEpyOcmJ1RCBP_SKdwd7yFzXIb-W466aJF_M_C5UKX7D2RsqfJRMHPQ6FClAPFXWkVka5PQhpIryA_jY0p8O1McweTwsxBefDWeOxY7N9FoAOJGuJiYj_Zr2FZSAKTczfr_a-hWiWFRlI3J5k5drSo6fRNXxKFae9ss9WkMTl7mPi4Vp0cZ84jk6SQi93lk0W"/>
+</div>
+<div class="mt-stack-sm flex items-start justify-between gap-2">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">r/DIY</h3>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">3.1M members</p>
+</div>
+<button class="bg-surface-container text-on-surface px-4 py-1.5 rounded-full font-label-md text-label-md hover:bg-surface-variant transition-colors border border-outline-variant">Joined</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-stack-md line-clamp-2">
+                                Do it yourself! A place where you can share your projects, ask for advice, and learn new skills for home improvement.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar (Suggested & Trending) -->
+<aside class="hidden xl:block w-80 flex-shrink-0">
+<div class="sticky top-24 flex flex-col gap-stack-lg">
+<!-- Suggested for you -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-stack-lg">
+<h2 class="font-title-lg text-title-lg text-on-surface mb-stack-md">Suggested for you</h2>
+<div class="flex flex-col gap-4">
+<!-- List Item -->
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full border border-outline-variant object-cover" data-alt="A tiny, minimalist circular icon depicting an abstract camera lens in soft purple tones, set against a solid white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYciNQ5SSN4ZSuQ2tmoCjWpokb_HDJB2UHSn5egDu8a1FPJ01dJIAkDwlfbwC8p7uDw6Z0zOfXLExl_CaH0Po_Yc3f66PsRrMk-sjTMVkklNuAyXQiI6JsKAi09QU5C8j5BDU1mGtmqsU5iwJJH3Lnr2Pou1OU5aMnKoA6yr3rGG_R8pbuyT0ztDkZGgoChi6wHW5YEVziPZR3awE7DD3PlGJfbH3uTPLGt7OJuhw-INJ5XxrfFxhx"/>
+<div class="flex-grow">
+<h4 class="font-label-md text-label-md text-on-surface font-bold">r/Photography</h4>
+<p class="font-label-md text-label-md text-on-surface-variant">890k members</p>
+</div>
+<button class="text-primary font-label-md text-label-md hover:bg-primary-fixed p-2 rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<!-- List Item -->
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full border border-outline-variant object-cover" data-alt="A tiny, minimalist circular icon depicting a stylized open book or pages in deep indigo tones, set against a solid white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb1mFzaVZzjsWAEvJFkkspjlR7YH8ghiZKn-j1t634ulygxDtzfMJkmN44TySGaQeLSunQPqfs0KQo53MHaEdq19usVoaPr-MAwqUn8b9vEkqxIV0gtRqFCuGMo-y1fhwzHrOHXRBUokCkcTMwDAtbgBiB-L3uCwht30bOwOjWtrGjXv5n6oCL8qJQXfHcBwHjR2DmyzSORdWEF3saN5_T-xSaZ4l9oQnexlReXHvFLvjXKnZgLqyp"/>
+<div class="flex-grow">
+<h4 class="font-label-md text-label-md text-on-surface font-bold">r/Literature</h4>
+<p class="font-label-md text-label-md text-on-surface-variant">1.2M members</p>
+</div>
+<button class="text-primary font-label-md text-label-md hover:bg-primary-fixed p-2 rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<!-- List Item -->
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full border border-outline-variant object-cover" data-alt="A tiny, minimalist circular icon depicting a simple cup of coffee or beans in soft warm neutral tones, set against a solid white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWtraeeDPlo2qgbEDm_i1H11Te7_6ypUdys9IderK4H0Cg4J_yAl8En_WcWsMoj5JQbpWuvza65e-Ax69Luedxz4ePpvXamgD-LLG5Y_rmO8uD1ppkBRpoj1lLvgyFlqoEkTvUE0sPH3RWN2OHSECGwi1gEcWOMiHhaZGo9lFxKj-Z9xEeTaFm-9v2h2h07T8TVH5NBBBDtcg-RIlirh87QSRTawqn1M5ewpCSA1Z1FaFcJLw--oim"/>
+<div class="flex-grow">
+<h4 class="font-label-md text-label-md text-on-surface font-bold">r/Coffee</h4>
+<p class="font-label-md text-label-md text-on-surface-variant">450k members</p>
+</div>
+<button class="text-primary font-label-md text-label-md hover:bg-primary-fixed p-2 rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+<button class="w-full mt-stack-md py-2 text-primary font-label-md text-label-md hover:bg-surface-container rounded-lg transition-colors">
+                            Show more
+                        </button>
+</div>
+<!-- Trending Topics -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-stack-lg">
+<h2 class="font-title-lg text-title-lg text-on-surface mb-stack-md">Trending Topics</h2>
+<div class="flex flex-col gap-4">
+<div class="group cursor-pointer">
+<p class="font-label-md text-label-md text-on-surface-variant">1 • Tech • Trending</p>
+<h4 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">#AI Development</h4>
+<p class="font-label-md text-label-md text-on-surface-variant mt-0.5">12.5K Posts</p>
+</div>
+<div class="h-px bg-outline-variant/30 w-full"></div>
+<div class="group cursor-pointer">
+<p class="font-label-md text-label-md text-on-surface-variant">2 • Gaming • Trending</p>
+<h4 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">New Console Release</h4>
+<p class="font-label-md text-label-md text-on-surface-variant mt-0.5">8,230 Posts</p>
+</div>
+<div class="h-px bg-outline-variant/30 w-full"></div>
+<div class="group cursor-pointer">
+<p class="font-label-md text-label-md text-on-surface-variant">3 • Science • Trending</p>
+<h4 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">Mars Rover Update</h4>
+<p class="font-label-md text-label-md text-on-surface-variant mt-0.5">5,102 Posts</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</main>
+</div>
+<!-- BottomNavBar (Shared Component - Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 lg:hidden border-t border-outline-variant bg-surface-container-lowest shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container p-2 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md-mobile text-label-md-mobile mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="font-label-md-mobile text-label-md-mobile mt-1">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container p-2 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label-md-mobile text-label-md-mobile mt-1">Create</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container p-2 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md-mobile text-label-md-mobile mt-1">Notifications</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container p-2 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md-mobile text-label-md-mobile mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

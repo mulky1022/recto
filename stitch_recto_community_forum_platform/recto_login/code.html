@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RECTO - Login</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-high": "#e1e8fd",
+                      "on-primary": "#ffffff",
+                      "inverse-primary": "#c3c0ff",
+                      "background": "#f9f9ff",
+                      "tertiary-fixed-dim": "#4edea3",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "on-error-container": "#93000a",
+                      "on-secondary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-tertiary": "#ffffff",
+                      "on-background": "#141b2b",
+                      "surface": "#f9f9ff",
+                      "tertiary-container": "#006e4b",
+                      "on-secondary-fixed": "#25005a",
+                      "on-error": "#ffffff",
+                      "secondary": "#712ae2",
+                      "secondary-fixed": "#eaddff",
+                      "outline-variant": "#c7c4d8",
+                      "primary-container": "#4f46e5",
+                      "inverse-surface": "#293040",
+                      "surface-container": "#e9edff",
+                      "error": "#ba1a1a",
+                      "surface-dim": "#d3daef",
+                      "on-primary-fixed": "#0f0069",
+                      "on-tertiary-fixed": "#002113",
+                      "secondary-container": "#8a4cfc",
+                      "surface-variant": "#dce2f7",
+                      "on-secondary-container": "#fffbff",
+                      "tertiary-fixed": "#6ffbbe",
+                      "on-primary-container": "#dad7ff",
+                      "on-tertiary-fixed-variant": "#005236",
+                      "on-surface-variant": "#464555",
+                      "surface-container-low": "#f1f3ff",
+                      "secondary-fixed-dim": "#d2bbff",
+                      "tertiary": "#005338",
+                      "on-tertiary-container": "#67f4b7",
+                      "surface-bright": "#f9f9ff",
+                      "inverse-on-surface": "#edf0ff",
+                      "on-secondary-fixed-variant": "#5a00c6",
+                      "surface-tint": "#4d44e3",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "surface-container-highest": "#dce2f7",
+                      "on-surface": "#141b2b",
+                      "surface-container-lowest": "#ffffff",
+                      "primary": "#3525cd",
+                      "outline": "#777587",
+                      "primary-fixed": "#e2dfff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "margin-mobile": "16px",
+                      "stack-xl": "40px",
+                      "stack-md": "16px",
+                      "stack-lg": "24px",
+                      "stack-sm": "8px",
+                      "unit": "4px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-sm": [
+                              "Geist"
+                      ],
+                      "headline-lg-mobile": [
+                              "Geist"
+                      ],
+                      "body-md": [
+                              "Geist"
+                      ],
+                      "body-lg": [
+                              "Geist"
+                      ],
+                      "display-lg": [
+                              "Geist"
+                      ],
+                      "title-lg": [
+                              "Geist"
+                      ],
+                      "label-md": [
+                              "Geist"
+                      ],
+                      "display-sm": [
+                              "Geist"
+                      ],
+                      "headline-lg": [
+                              "Geist"
+                      ],
+                      "title-md": [
+                              "Geist"
+                      ]
+              },
+              "fontSize": {
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "title-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-sm": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "30px",
+                              {
+                                      "lineHeight": "38px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "title-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "26px",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { font-family: 'Geist', sans-serif; }
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex items-center justify-center p-margin-mobile md:p-gutter selection:bg-primary-container selection:text-on-primary-container">
+<main class="w-full max-w-[440px] bg-surface-container-lowest border border-outline-variant rounded-2xl p-stack-xl flex flex-col gap-stack-xl">
+<header class="flex flex-col items-center text-center gap-stack-sm">
+<img alt="RECTO Logo" class="h-16 w-auto mb-stack-sm object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-Uc3afE5os7-Ss6iOfPqB4npB_SLwx2C-Za3Rcij9KKcOEHsFCuHqkUn9c6FStmD9nuhLcK660-GuxcSBw1qEzybmSgza1-Hv8yR5REqoM6zk09dkL_R3HmmNO2m2eCPRrenxGEQMlTT48JPWeihjk3_sIgTnNwIOq1eALKm4pdS0sfaiDyJh2CLNea-ZHi1idw7eUIhenvs9O6Dnb-ojuRy4svL9VwEUbbCPs-nKri41nUSFhyLM"/>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Welcome back</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Log in to your RECTO account to continue.</p>
+</header>
+<form class="flex flex-col gap-stack-lg" onsubmit="event.preventDefault();">
+<div class="flex flex-col gap-stack-sm">
+<label class="font-label-md text-label-md text-on-surface-variant" for="email">Email</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200" id="email" name="email" placeholder="name@company.com" required="" type="email"/>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface-variant" for="password">Password</label>
+<a class="font-label-md text-label-md text-primary hover:text-surface-tint hover:underline transition-colors" href="#">Forgot Password?</a>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 pr-10" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</button>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg flex items-center justify-center gap-2 hover:bg-surface-tint transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:ring-offset-2 focus:ring-offset-background" type="submit">
+                Login
+            </button>
+</form>
+<div class="flex items-center gap-4 w-full">
+<div class="h-px flex-1 bg-outline-variant"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">Or continue with</span>
+<div class="h-px flex-1 bg-outline-variant"></div>
+</div>
+<div class="flex flex-col gap-stack-md">
+<button class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label-md text-label-md py-3 rounded-lg flex items-center justify-center gap-3 hover:bg-surface-container-low transition-colors duration-200" type="button">
+<img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc2Z6pNGud_xnfNP9TlI5odEPJb5tTtxH_i_7EJTUAsmpGeVjpd6MqZCZ6P79mYRyn12darX11H6VyvtwrMyjZZdcxntIWuT6e2zzN_Ny6r8A8-IZ5VEXkNi0Y7SsY0hRH1ssrZbKSexgreLW5-lZGEDnuaDgO_bQEl11DntFL6cuyI9tnd7zYtuE-5ypwCrsJ8H7xDsIP5mNoL5XU7KWjDMz4aLXGfPmPTWZPGROlmdpr8nPpM-nI"/>
+                Continue with Google
+            </button>
+</div>
+<div class="text-center font-body-md text-body-md text-on-surface-variant mt-stack-sm">
+            Don't have an account? 
+            <a class="font-label-md text-label-md text-primary hover:text-surface-tint hover:underline transition-colors ml-1" href="#">Create Account</a>
+</div>
+</main>
+</body></html>
